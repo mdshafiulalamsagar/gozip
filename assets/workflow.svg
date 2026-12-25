@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img" aria-label="gozip workflow diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#131c2e"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <filter id="soft2" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="500" rx="18" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="898.5" height="498.5" rx="17.25" fill="none" stroke="#1f2a44" stroke-width="1.5"/>
+  <circle cx="820" cy="40" r="150" fill="#1d4ed8" opacity="0.08" filter="url(#soft2)"/>
+  <circle cx="80" cy="470" r="160" fill="#06b6d4" opacity="0.08" filter="url(#soft2)"/>
+
+  <text x="40" y="46" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="700" fill="#e2e8f0">How gozip works</text>
+  <text x="40" y="70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#64748b">Every command is a straight pipeline; the archive is never edited in place.</text>
+
+  <!-- Row 1: create -->
+  <rect x="40" y="100" width="200" height="64" rx="12" fill="#0f1b33" stroke="#1f3a5f"/>
+  <text x="140" y="128" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" fill="#e2e8f0">files / folders</text>
+  <text x="140" y="146" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">any paths you pass</text>
+  <line x1="246" y1="132" x2="408" y2="132" stroke="#22d3ee" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="330" y="120" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#7dd3fc">create</text>
+  <rect x="420" y="100" width="200" height="64" rx="12" fill="#0f1b33" stroke="#1f3a5f"/>
+  <text x="520" y="128" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" fill="#e2e8f0">archive.zip</text>
+  <text x="520" y="146" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">new zip file</text>
+  <text x="648" y="126" font-family="system-ui, sans-serif" font-size="12" fill="#7c8aa5">Folders are walked recursively.</text>
+  <text x="648" y="144" font-family="system-ui, sans-serif" font-size="12" fill="#7c8aa5">Stored names keep the folder prefix.</text>
+
+  <!-- Row 2: extract -->
+  <rect x="40" y="200" width="200" height="64" rx="12" fill="#0f1b33" stroke="#1f3a5f"/>
+  <text x="140" y="228" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" fill="#e2e8f0">archive.zip</text>
+  <text x="140" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">existing archive</text>
+  <line x1="246" y1="232" x2="408" y2="232" stroke="#22d3ee" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="330" y="220" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#7dd3fc">extract</text>
+  <rect x="420" y="200" width="200" height="64" rx="12" fill="#0f1b33" stroke="#1f3a5f"/>
+  <text x="520" y="228" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" fill="#e2e8f0">restored files</text>
+  <text x="520" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">written to destDir</text>
+  <text x="648" y="226" font-family="system-ui, sans-serif" font-size="12" fill="#7c8aa5">Unsafe '..' paths are skipped.</text>
+  <text x="648" y="244" font-family="system-ui, sans-serif" font-size="12" fill="#7c8aa5">Files keep their original permissions.</text>
+
+  <!-- Row 3: update / delete -->
+  <rect x="40" y="300" width="200" height="64" rx="12" fill="#0f1b33" stroke="#1f3a5f"/>
+  <text x="140" y="328" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" fill="#e2e8f0">archive.zip</text>
+  <text x="140" y="346" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">existing archive</text>
+  <line x1="246" y1="332" x2="408" y2="332" stroke="#22d3ee" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="330" y="320" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#7dd3fc">update / delete</text>
+  <rect x="420" y="300" width="200" height="64" rx="12" fill="#0f1b33" stroke="#1f3a5f"/>
+  <text x="520" y="328" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" fill="#e2e8f0">archive.zip</text>
+  <text x="520" y="346" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">replaced atomically</text>
+  <text x="648" y="320" font-family="system-ui, sans-serif" font-size="12" fill="#7c8aa5">Old entries copied raw, no</text>
+  <text x="648" y="338" font-family="system-ui, sans-serif" font-size="12" fill="#7c8aa5">recompression; only new files</text>
+  <text x="648" y="356" font-family="system-ui, sans-serif" font-size="12" fill="#7c8aa5">are compressed. Temp + rename.</text>
+
+  <!-- Row 4: read-only commands -->
+  <rect x="40" y="400" width="200" height="64" rx="12" fill="#0f1b33" stroke="#1f3a5f"/>
+  <text x="140" y="428" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" fill="#e2e8f0">archive.zip</text>
+  <text x="140" y="446" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">existing archive</text>
+  <line x1="246" y1="432" x2="408" y2="432" stroke="#22d3ee" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="330" y="420" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#7dd3fc">list / info / verify</text>
+  <rect x="420" y="400" width="200" height="64" rx="12" fill="#0f1b33" stroke="#1f3a5f"/>
+  <text x="520" y="428" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" fill="#e2e8f0">terminal output</text>
+  <text x="520" y="446" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">table, totals, or OK</text>
+  <text x="648" y="426" font-family="system-ui, sans-serif" font-size="12" fill="#7c8aa5">Read only. verify reads every</text>
+  <text x="648" y="444" font-family="system-ui, sans-serif" font-size="12" fill="#7c8aa5">entry end to end to check CRC.</text>
+</svg>

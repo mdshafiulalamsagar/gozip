@@ -1,0 +1,11 @@
+# Compiled binary
+/gozip
+
+# Zip files created during local testing
+*.zip
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+*.swp
